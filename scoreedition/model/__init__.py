@@ -245,3 +245,28 @@ def save_project(project, path):
         "releases": [vars(release) for release in project.releases],
     }
     atomic_write(path, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+
+
+# Bar-splitting editorial operation (see model/split.py). Imported last because
+# split.py imports the model dataclasses and commit defined above.
+from .split import (  # noqa: E402
+    SplitError,
+    SplitPlan,
+    SplitRequest,
+    SplitVoice,
+    apply_splits,
+    coerce_cut,
+    plan_split,
+    split_measure,
+    split_measures,
+    split_score,
+)
+
+__all__ = [
+    "Measure", "Ending", "Repeat", "Score", "Revision", "Release", "Project",
+    "repeat_positions", "validate_score", "commit", "edit_measure", "set_repeat",
+    "remove_repeat", "load_project", "atomic_write", "save_project",
+    "SplitError", "SplitPlan", "SplitRequest", "SplitVoice",
+    "apply_splits", "coerce_cut", "plan_split", "split_score",
+    "split_measure", "split_measures",
+]

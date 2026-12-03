@@ -5,7 +5,7 @@ from pathlib import Path
 from struct import pack
 from tempfile import NamedTemporaryFile
 
-from ..notation import midi
+from ..notation import coalesce_ties, midi
 from ..playback.guide import metronome_times
 
 TICKS_PER_BEAT = 480
@@ -43,21 +43,24 @@ def timed_events(guide, program, level, clicks):
     yield 0, 2, bytes((0xC0, program))
     cursor = tick_at(guide, guide.lead_seconds)
     previous_meter = None
-    for cue, (occurrence, events) in zip(guide.ticks, guide.selected, strict=True):
+    for cue, (occurrence, _events) in zip(guide.ticks, guide.selected, strict=True):
         meter = occurrence.measure.meter
         if meter != previous_meter:
             since = 0 if previous_meter is None else tick_at(guide, cue.seconds)
             yield since, 1, bytes((0xFF, 0x58, 4, meter[0], meter[1].bit_length() - 1, 24, 8))
             previous_meter = meter
-        for note in events:
-            duration = round(note.beats * TICKS_PER_BEAT)
-            if note.pitch != "R":
-                number = midi(note.pitch)
-                if not 0 <= number <= 127:
-                    raise ValueError(f"Pitch {note.pitch} is outside the MIDI note range.")
-                yield cursor, 4, bytes((0x90, number, level))
-                yield cursor + duration, 3, bytes((0x80, number, 0))
-            cursor += duration
+    # Tied fragments created by a bar split are merged across barlines so the
+    # crossed note emits a single note-on/note-off pair.
+    notes = coalesce_ties(event for _occurrence, line in guide.selected for event in line)
+    for note in notes:
+        duration = round(note.beats * TICKS_PER_BEAT)
+        if note.pitch != "R":
+            number = midi(note.pitch)
+            if not 0 <= number <= 127:
+                raise ValueError(f"Pitch {note.pitch} is outside the MIDI note range.")
+            yield cursor, 4, bytes((0x90, number, level))
+            yield cursor + duration, 3, bytes((0x80, number, 0))
+        cursor += duration
     if cursor != tick_at(guide, guide.duration):
         raise ValueError("The performed notes do not fill the rehearsal guide.")
     for instant, strong in metronome_times(guide, clicks):

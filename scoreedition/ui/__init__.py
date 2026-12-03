@@ -85,6 +85,7 @@ class Workbench:
         menu.add_cascade(label="Project", menu=project)
         edit = tk.Menu(menu, tearoff=False)
         for title, command in (("Edit selected measure…", self.edit_measure),
+                               ("Split measure at beat…", self.split_measure),
                                ("Insert measure after selection…", lambda: self.edit_measure(insert=True)),
                                ("Set repeat from selection…", self.edit_repeat),
                                ("Remove repeat at selection…", self.remove_repeat)):
@@ -160,7 +161,8 @@ class Workbench:
         ttk.Button(nav, text="Previous", command=lambda: self.move(-1)).pack(side="left")
         ttk.Button(nav, text="Next", command=lambda: self.move(1)).pack(side="left", padx=5)
         ttk.Button(panel, text="Edit measure…", command=self.edit_measure).pack(anchor="w", pady=5)
-        ttk.Button(panel, text="Editorial history…", command=self.history).pack(anchor="w")
+        ttk.Button(panel, text="Split measure at beat…", command=self.split_measure).pack(anchor="w")
+        ttk.Button(panel, text="Editorial history…", command=self.history).pack(anchor="w", pady=5)
 
         ttk.Label(preview, textvariable=self.revision_text).pack(fill="x", padx=8)
         canvas_area = ttk.Frame(preview)
@@ -267,6 +269,11 @@ class Workbench:
                 elif kind == "line":
                     self.canvas.create_line(sx, sy, x + extra[0] * scale, y + extra[1] * scale,
                                             fill="#465159")
+                elif kind == "tie":
+                    ex, ey = x + extra[0] * scale, y + extra[1] * scale
+                    mx, my = (sx + ex) / 2, (sy + ey) / 2 - 8 * scale
+                    self.canvas.create_line(sx, sy, mx, my, ex, ey, smooth=True,
+                                             fill="#465159", width=max(1, round(1.3 * scale)))
                 else:
                     self.canvas.create_oval(sx - 5 * scale, sy - 3.5 * scale, sx + 5 * scale,
                                             sy + 3.5 * scale, outline="#202a30",
@@ -316,6 +323,58 @@ class Workbench:
         dialog = Fields(self.root, "Insert measure" if insert else "Edit measure", fields, apply)
         if dialog.result:
             self.replace_project(dialog.result)
+
+    def split_measure(self):
+        if not self.require_working():
+            return
+        selected_occurrence = self.route[self.cursor]
+        measure = selected_occurrence.measure
+        length = notation.bar_beats(measure.meter)
+        default_cut = str(length / 2)
+        fields = [("Split at beat (quarter beats)", default_cut),
+                  ("Left label", f"{measure.label}a"),
+                  ("Right label", f"{measure.label}b"),
+                  ("Correction reason", "")]
+        chosen = {}
+
+        def apply(values):
+            left_label = values["Left label"].strip() or f"{measure.label}a"
+            right_label = values["Right label"].strip() or f"{measure.label}b"
+            request = model.SplitRequest(
+                measure.id,
+                values["Split at beat (quarter beats)"],
+                left_label,
+                right_label,
+            )
+            # Build the plan first so an impossible cut is reported by the
+            # dialog's validation before any revision is attempted.
+            plan = model.plan_split(self.revision.score, measure.id, request.cut,
+                                   left_label, right_label)
+            chosen["left_label"] = plan.left.label
+            chosen["pass_no"] = selected_occurrence.pass_no
+            return model.split_measures(self.project, [request], values["Correction reason"])
+
+        dialog = Fields(self.root, f"Split measure {measure.label} at beat", fields, apply)
+        if dialog.result:
+            self.replace_project(dialog.result)
+            left_label = chosen.get("left_label")
+            if not left_label:
+                return
+            left_id = next((item.id for item in self.revision.score.measures
+                            if item.label == left_label), None)
+            candidates = [index for index, occurrence in enumerate(self.route)
+                          if occurrence.measure.id == left_id]
+            if not candidates:
+                return
+            # Reopen the same performed passage the user was on: prefer the
+            # half occurrence with the same repeat pass (a split repeat body
+            # now appears once per pass), then the first half occurrence.
+            target = candidates[0]
+            for index in candidates:
+                if self.route[index].pass_no == chosen.get("pass_no"):
+                    target = index
+                    break
+            self.move(absolute=target)
 
     def edit_repeat(self):
         if not self.require_working():

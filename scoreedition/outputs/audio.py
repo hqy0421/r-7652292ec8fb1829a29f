@@ -9,7 +9,7 @@ import sys
 from tempfile import NamedTemporaryFile
 import wave
 
-from ..notation import midi
+from ..notation import coalesce_ties, midi
 from ..playback.guide import Guide, metronome_times
 
 SAMPLE_RATE = 22050
@@ -49,12 +49,11 @@ def render_audio(writer, guide, include_clicks, timbre):
     elapsed = guide.lead_seconds
     output_range(writer, 0, frame_at(elapsed), None, clicks, timbre)
     seconds_per_beat = Fraction(60, guide.tempo)
-    for _, line in guide.selected:
-        for event in line:
-            end = elapsed + seconds_per_beat * event.beats
-            pitch = midi(event.pitch) if event.pitch != "R" else None
-            output_range(writer, frame_at(elapsed), frame_at(end), pitch, clicks, timbre)
-            elapsed = end
+    for event in coalesce_ties(event for _, line in guide.selected for event in line):
+        end = elapsed + seconds_per_beat * event.beats
+        pitch = midi(event.pitch) if event.pitch != "R" else None
+        output_range(writer, frame_at(elapsed), frame_at(end), pitch, clicks, timbre)
+        elapsed = end
     if elapsed != guide.duration:
         raise ValueError("The selected notes do not fill the rehearsal duration.")
 
