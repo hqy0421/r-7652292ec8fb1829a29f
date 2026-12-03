@@ -1,0 +1,332 @@
+{
+  "format": 1,
+  "revisions": [
+    {
+      "id": "reed-source-01",
+      "parent": null,
+      "note": "Synthetic working copy of two manuscript folios.",
+      "score": {
+        "title": "Reed Study in D",
+        "voices": [
+          "Flute",
+          "Clarinet",
+          "Bassoon"
+        ],
+        "tempo": 92,
+        "measures": [
+          {
+            "id": "a1",
+            "label": "1",
+            "meter": [
+              4,
+              4
+            ],
+            "mark": "A",
+            "source": "f. 1, system 1",
+            "lines": {
+              "Flute": "D5:1 E5:1 F5:1 A5:1",
+              "Clarinet": "A4:2 F4:2",
+              "Bassoon": "D3:4"
+            }
+          },
+          {
+            "id": "a2",
+            "label": "2",
+            "meter": [
+              4,
+              4
+            ],
+            "mark": "",
+            "source": "f. 1, system 1",
+            "lines": {
+              "Flute": "Bb5:1 A5:1 G5:2",
+              "Clarinet": "G4:1 F4:1 E4:2",
+              "Bassoon": "C3:2 D3:2"
+            }
+          },
+          {
+            "id": "a3",
+            "label": "3",
+            "meter": [
+              3,
+              4
+            ],
+            "mark": "",
+            "source": "f. 1, system 2",
+            "lines": {
+              "Flute": "F5:3",
+              "Clarinet": "C5:1 D5:2",
+              "Bassoon": "F3:3"
+            }
+          },
+          {
+            "id": "a4",
+            "label": "4",
+            "meter": [
+              3,
+              4
+            ],
+            "mark": "B",
+            "source": "f. 1, system 2",
+            "lines": {
+              "Flute": "E5:1 D5:2",
+              "Clarinet": "Bb4:3",
+              "Bassoon": "Bb2:3"
+            }
+          },
+          {
+            "id": "b1",
+            "label": "5",
+            "meter": [
+              6,
+              8
+            ],
+            "mark": "C",
+            "source": "f. 2, system 1",
+            "lines": {
+              "Flute": "A5:1/2 G5:1/2 F5:1/2 E5:3/2",
+              "Clarinet": "C5:3/2 A4:3/2",
+              "Bassoon": "F3:3"
+            }
+          },
+          {
+            "id": "b2",
+            "label": "6",
+            "meter": [
+              6,
+              8
+            ],
+            "mark": "",
+            "source": "f. 2, system 1",
+            "lines": {
+              "Flute": "R:3",
+              "Clarinet": "G4:3/2 F4:3/2",
+              "Bassoon": "C3:3"
+            }
+          },
+          {
+            "id": "c1",
+            "label": "7",
+            "meter": [
+              4,
+              4
+            ],
+            "mark": "D",
+            "source": "f. 2, system 2",
+            "lines": {
+              "Flute": "R:2 A4:2",
+              "Clarinet": "D5:1 E5:1 F5:2",
+              "Bassoon": "D3:2 F3:2"
+            }
+          },
+          {
+            "id": "c2",
+            "label": "8",
+            "meter": [
+              4,
+              4
+            ],
+            "mark": "",
+            "source": "f. 2, system 2",
+            "lines": {
+              "Flute": "D5:4",
+              "Clarinet": "A4:4",
+              "Bassoon": "D3:4"
+            }
+          }
+        ],
+        "repeats": [
+          {
+            "first": "a1",
+            "last": "a4",
+            "passes": 2,
+            "endings": [
+              [
+                "a3",
+                "a3"
+              ],
+              [
+                "a4",
+                "a4"
+              ]
+            ]
+          },
+          {
+            "first": "b1",
+            "last": "b2",
+            "passes": 2,
+            "endings": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "reed-correction-02",
+      "parent": "reed-source-01",
+      "note": "Folio 1, system 2: restore the clarinet pickup into the second ending and distinguish its rehearsal mark.",
+      "score": {
+        "title": "Reed Study in D",
+        "voices": [
+          "Flute",
+          "Clarinet",
+          "Bassoon"
+        ],
+        "tempo": 92,
+        "measures": [
+          {
+            "id": "a1",
+            "label": "1",
+            "meter": [
+              4,
+              4
+            ],
+            "mark": "A",
+            "source": "f. 1, system 1",
+            "lines": {
+              "Flute": "D5:1 E5:1 F5:1 A5:1",
+              "Clarinet": "A4:2 F4:2",
+              "Bassoon": "D3:4"
+            }
+          },
+          {
+            "id": "a2",
+            "label": "2",
+            "meter": [
+              4,
+              4
+            ],
+            "mark": "",
+            "source": "f. 1, system 1",
+            "lines": {
+              "Flute": "Bb5:1 A5:1 G5:2",
+              "Clarinet": "G4:1 F4:1 E4:2",
+              "Bassoon": "C3:2 D3:2"
+            }
+          },
+          {
+            "id": "a3",
+            "label": "3",
+            "meter": [
+              3,
+              4
+            ],
+            "mark": "",
+            "source": "f. 1, system 2",
+            "lines": {
+              "Flute": "F5:3",
+              "Clarinet": "C5:1 D5:2",
+              "Bassoon": "F3:3"
+            }
+          },
+          {
+            "id": "a4",
+            "label": "4",
+            "meter": [
+              3,
+              4
+            ],
+            "mark": "B′",
+            "source": "f. 1, system 2",
+            "lines": {
+              "Flute": "E5:1 D5:2",
+              "Clarinet": "B4:1 A4:2",
+              "Bassoon": "Bb2:3"
+            }
+          },
+          {
+            "id": "b1",
+            "label": "5",
+            "meter": [
+              6,
+              8
+            ],
+            "mark": "C",
+            "source": "f. 2, system 1",
+            "lines": {
+              "Flute": "A5:1/2 G5:1/2 F5:1/2 E5:3/2",
+              "Clarinet": "C5:3/2 A4:3/2",
+              "Bassoon": "F3:3"
+            }
+          },
+          {
+            "id": "b2",
+            "label": "6",
+            "meter": [
+              6,
+              8
+            ],
+            "mark": "",
+            "source": "f. 2, system 1",
+            "lines": {
+              "Flute": "R:3",
+              "Clarinet": "G4:3/2 F4:3/2",
+              "Bassoon": "C3:3"
+            }
+          },
+          {
+            "id": "c1",
+            "label": "7",
+            "meter": [
+              4,
+              4
+            ],
+            "mark": "D",
+            "source": "f. 2, system 2",
+            "lines": {
+              "Flute": "R:2 A4:2",
+              "Clarinet": "D5:1 E5:1 F5:2",
+              "Bassoon": "D3:2 F3:2"
+            }
+          },
+          {
+            "id": "c2",
+            "label": "8",
+            "meter": [
+              4,
+              4
+            ],
+            "mark": "",
+            "source": "f. 2, system 2",
+            "lines": {
+              "Flute": "D5:4",
+              "Clarinet": "A4:4",
+              "Bassoon": "D3:4"
+            }
+          }
+        ],
+        "repeats": [
+          {
+            "first": "a1",
+            "last": "a4",
+            "passes": 2,
+            "endings": [
+              [
+                "a3",
+                "a3"
+              ],
+              [
+                "a4",
+                "a4"
+              ]
+            ]
+          },
+          {
+            "first": "b1",
+            "last": "b2",
+            "passes": 2,
+            "endings": []
+          }
+        ]
+      }
+    }
+  ],
+  "releases": [
+    {
+      "name": "Clarinet desk proof",
+      "revision": "reed-source-01",
+      "voice": "Clarinet",
+      "semitones": 2,
+      "expanded": true
+    }
+  ]
+}
